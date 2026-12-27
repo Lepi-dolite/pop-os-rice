@@ -1,0 +1,13 @@
+[Desktop Entry]
+# capri-syn's install.sh wrote this (install.sh --uninstall removes it).
+Type=Application
+Name=Capri
+GenericName=Desktop companion
+Comment=Capri, your desktop companion (synaps-avatar)
+Keywords=Capri;capri-syn;synaps-avatar;Synaps;
+TryExec=__HOME__/.local/bin/synaps-avatar
+Exec=env SA_BACKEND=x11 __HOME__/.local/bin/synaps-avatar
+Icon=__HOME__/.local/share/synaps-avatar/packs/capri/icon.png
+Terminal=false
+Categories=Utility;
+StartupNotify=false
