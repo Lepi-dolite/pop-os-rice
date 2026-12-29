@@ -36,6 +36,6 @@ Put local video files under `~/90sanime`, then run:
 90sanime
 ```
 
-The command picks a random `.mkv`, `.mp4`, `.webm`, `.avi`, or `.mov` and launches it in `mpv`; when it ends, another random episode starts. Press `q` in mpv or `Ctrl+C` in the terminal to stop. Set `90SANIME_DIR=/path/to/folder` to use another folder.
+The command picks a random `.mkv`, `.mp4`, `.webm`, `.avi`, or `.mov` and launches it in `mpv`; when it ends, another random episode starts. Press `q` in mpv or `Ctrl+C` in the terminal to stop. Set `SANIME_DIR=/path/to/folder` to use another folder.
 
 The media folder is intentionally not included in GitHub.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Play random local anime episodes forever, one file at a time.
 set -euo pipefail
-folder="${90SANIME_DIR:-$HOME/90sanime}"
+folder="${SANIME_DIR:-$HOME/90sanime}"
 if [[ ! -d "$folder" ]]; then
   printf '90sanime: folder not found: %s\n' "$folder" >&2
   exit 1
