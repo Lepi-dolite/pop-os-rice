@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Play random local anime episodes forever, one file at a time.
+set -euo pipefail
+folder="${90SANIME_DIR:-$HOME/90sanime}"
+if [[ ! -d "$folder" ]]; then
+  printf '90sanime: folder not found: %s\n' "$folder" >&2
+  exit 1
+fi
+mapfile -d '' episodes < <(find "$folder" -type f \( -iname '*.mkv' -o -iname '*.mp4' -o -iname '*.webm' -o -iname '*.avi' -o -iname '*.mov' \) -print0)
+if (( ${#episodes[@]} == 0 )); then
+  printf '90sanime: no video files found in %s\n' "$folder" >&2
+  exit 1
+fi
+printf '90sanime: %d episodes loaded from %s\n' "${#episodes[@]}" "$folder" >&2
+while :; do
+  i=$(( RANDOM % ${#episodes[@]} ))
+  printf '90sanime: %s\n' "$(basename "${episodes[$i]}")" >&2
+  mpv -- "${episodes[$i]}" || true
+  sleep 0.2
+done
