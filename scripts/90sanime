@@ -15,6 +15,6 @@ printf '90sanime: %d episodes loaded from %s\n' "${#episodes[@]}" "$folder" >&2
 while :; do
   i=$(( RANDOM % ${#episodes[@]} ))
   printf '90sanime: %s\n' "$(basename "${episodes[$i]}")" >&2
-  mpv -- "${episodes[$i]}" || true
-  sleep 0.2
+  # mpv blocks until this episode exits; --player-operation-mode=cplayer avoids a GUI playlist.
+  mpv --player-operation-mode=cplayer -- "${episodes[$i]}"
 done
