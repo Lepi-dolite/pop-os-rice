@@ -206,7 +206,6 @@ bindsym --release $mod+c exec --no-startup-id __HOME__/.local/bin/avatarctl talk
 focus_follows_mouse no
 focus_on_window_activation focus
 for_window [app_id="capri-chat"] floating enable, resize set 700 300, move position center
-for_window [app_id="mpv"] floating enable, resize set 1920 486, move position 0 0
 bindsym $mod+Shift+t exec kitty --hold --class capri-chat __HOME__/.cargo/bin/synaps --attach capri
 bindsym $mod+Ctrl+t exec kitty --hold --class capri-chat __HOME__/.cargo/bin/synaps --attach capri
 # >>> synaps-avatar (install.sh): autostart >>>
