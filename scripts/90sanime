@@ -16,5 +16,5 @@ while :; do
   i=$(( RANDOM % ${#episodes[@]} ))
   printf '90sanime: %s\n' "$(basename "${episodes[$i]}")" >&2
   # mpv blocks until this episode exits; --player-operation-mode=cplayer avoids a GUI playlist.
-  mpv --player-operation-mode=cplayer --no-resume-playback -- "${episodes[$i]}"
+  mpv --player-operation-mode=cplayer --no-resume-playback --ontop --geometry=100%x45%+0+0 -- "${episodes[$i]}"
 done
