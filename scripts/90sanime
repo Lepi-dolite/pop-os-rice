@@ -12,9 +12,6 @@ if (( ${#episodes[@]} == 0 )); then
   exit 1
 fi
 printf '90sanime: %d episodes loaded from %s\n' "${#episodes[@]}" "$folder" >&2
-while :; do
-  i=$(( RANDOM % ${#episodes[@]} ))
-  printf '90sanime: %s\n' "$(basename "${episodes[$i]}")" >&2
-  # mpv blocks until this episode exits; --player-operation-mode=cplayer avoids a GUI playlist.
-  mpv --player-operation-mode=cplayer --no-resume-playback --ontop --geometry=100%x45%+0+0 -- "${episodes[$i]}"
-done
+# Keep one mpv window alive so Sway does not tile a fresh window beside your tabs.
+# mpv shuffles the episodes and loops the playlist forever.
+exec mpv --player-operation-mode=cplayer --no-resume-playback --shuffle --loop-playlist=inf -- "${episodes[@]}"
